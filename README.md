@@ -7,4 +7,5 @@ So make sure to use threads as many which are supported by your system.
 
 # How to use?
 `./su_bruteforcer`
-<img width="1920" height="1080" alt="Screenshot at 2026-07-17 13-43-03" src="https://github.com/user-attachments/assets/b5553d7e-20c3-4fdf-8dfe-3bdeaf13d02c" />
+<img width="1536" height="624" alt="Screenshot at 2026-07-17 13-43-03" src="https://github.com/user-attachments/assets/fd520330-187b-4292-8975-40943e58849f" />
+
