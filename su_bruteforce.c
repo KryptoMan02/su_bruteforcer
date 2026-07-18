@@ -77,12 +77,26 @@ void *readline(FILE *file_struct) {
 }
 
 int check_user(char *user) {
-	size_t cmd_length = strlen(user) + 20;
-	char buf[cmd_length];
+	FILE *process = popen("cat /etc/passwd |cut -d: -f1", "r");
 
-	snprintf(buf, cmd_length, "id -u %s 2> /dev/null", user);
-	FILE *id_cmd = popen(buf, "r");
-	int exit_code = fclose(id_cmd);
-	if (exit_code == 256) return 9999;
-	return 1234;
+	char str_user[102];
+	int c = fgetc(process);
+	int jndex = 0;
+	while (c != -1) {
+		if (c != 10) {
+			str_user[jndex] = c;
+			jndex += 1;
+			c = fgetc(process);
+			continue;
+		}
+		str_user[jndex] = '\0';
+		jndex = 0;
+		c = fgetc(process);
+		if (!strcmp(str_user, user)) {
+			fclose(process);
+			return 1234;
+		}
+	}
+	fclose(process);
+	return 9999;
 }
